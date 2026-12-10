@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Andrew Benge">
+    <meta name="description" content="Solve a case with a police board. Can you connect all the dots?">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>    
+    <title>Red Yarn</title>
+
+</head>
+<body>
+    <main class="game-viewport" aria-label="Red Yarn game board">
+        <canvas id="canvas" width="3840" height="2160" aria-label="Investigation board"
+            aria-describedby="movement-help"></canvas>
+
+        <div class="movement-controls" role="group" aria-label="Board movement controls">
+            <button type="button" class="direction-button direction-up-left" data-direction="up-left"
+                aria-label="Move board up and left">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-up" data-direction="up"
+                aria-label="Move board up">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-up-right" data-direction="up-right"
+                aria-label="Move board up and right">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-left" data-direction="left"
+                aria-label="Move board left">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="yarn-button" aria-label="Red Yarn drawing mode" aria-pressed="false">
+                <img src="logo.svg" alt="">
+            </button>
+            <button type="button" class="direction-button direction-right" data-direction="right"
+                aria-label="Move board right">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-down-left" data-direction="down-left"
+                aria-label="Move board down and left">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-down" data-direction="down"
+                aria-label="Move board down">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+            <button type="button" class="direction-button direction-down-right" data-direction="down-right"
+                aria-label="Move board down and right">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            </button>
+        </div>
+        <p id="movement-help" class="screen-reader-only">
+            Hold a direction button, including a diagonal, or use the keyboard arrow keys to move around the board.
+            Select the Red Yarn button or press the space bar to toggle yarn drawing mode.
+        </p>
+    </main>
+</body>
+</html>

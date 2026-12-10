@@ -1,0 +1,175 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.game-viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #322c29;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 3840px;
+    height: 2160px;
+    background: url("background.png") no-repeat;
+    background-size: 100% 100%;
+    will-change: transform;
+}
+
+.movement-controls {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, clamp(48px, 12vw, 64px));
+    grid-template-rows: repeat(3, clamp(48px, 12vw, 64px));
+    gap: 4px;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.direction-button {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    min-height: 48px;
+    border: 2px solid #322c29;
+    border-radius: 0.5rem;
+    background: rgba(235, 223, 209, 0.78);
+    color: #322c29;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    cursor: pointer;
+}
+
+.direction-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(var(--arrow-rotation, 0deg));
+}
+
+.direction-up-left {
+    --arrow-rotation: -45deg;
+    grid-area: 1 / 1;
+}
+
+.direction-up {
+    grid-area: 1 / 2;
+}
+
+.direction-up-right {
+    --arrow-rotation: 45deg;
+    grid-area: 1 / 3;
+}
+
+.direction-left {
+    --arrow-rotation: -90deg;
+    grid-area: 2 / 1;
+}
+
+.direction-right {
+    --arrow-rotation: 90deg;
+    grid-area: 2 / 3;
+}
+
+.direction-down-left {
+    --arrow-rotation: -135deg;
+    grid-area: 3 / 1;
+}
+
+.direction-down {
+    --arrow-rotation: 180deg;
+    grid-area: 3 / 2;
+}
+
+.direction-down-right {
+    --arrow-rotation: 135deg;
+    grid-area: 3 / 3;
+}
+
+.yarn-button {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    cursor: pointer;
+}
+
+.yarn-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.yarn-button[aria-pressed="true"] img {
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(255, 224, 96, 0.95));
+}
+
+.direction-button:active:not(:disabled),
+.direction-button.is-key-pressed:not(:disabled) {
+    background: rgba(255, 208, 180, 0.9);
+}
+
+.direction-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.direction-button:focus-visible .direction-icon {
+    filter: drop-shadow(0 0 3px #fff);
+}
+
+.yarn-button:focus-visible img {
+    filter: drop-shadow(0 0 5px #fff);
+}
+
+.yarn-button[aria-pressed="true"]:focus-visible img {
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(255, 224, 96, 0.95));
+}
+
+.screen-reader-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
