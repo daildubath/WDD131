@@ -1,8 +1,105 @@
+const yarnButton = document.querySelector("#yarn-button");
+const boardCanvas = document.querySelector("#canvas");
+const boardLayer = document.querySelector("#board-layer");
+
+
+const evidence = [
+    {
+        name: "Store Floorplan",
+        fileName: "paperfloorplan.png",
+        alt: "Store floorplan",
+        xIndex: 215,
+        yIndex: 100,
+        rotation: -4,
+        ariaContent: ""
+    },
+    {
+        name: "Thorne Complaint",
+        fileName: "ThorneComplaint.png",
+        alt: "Thorne complaint letter",
+        xIndex: 765,
+        yIndex: 25,
+        rotation: 2,
+        ariaContent: ""
+    },
+    {
+        name: "Arthur Vance Polaroid",
+        fileName: "ArthurVancePolaroid.png",
+        alt: "Arthur Vance police photograph",
+        xIndex: 50,
+        yIndex: 425,
+        rotation: 1,
+        ariaContent: ""
+    }
+];
+
+const evidenceContainer = document.querySelector("#evidence");
+
+function createEvidenceTemplate(item) {
+    return `
+        <img
+            class="evidence-image"
+            src="board-images/${item.fileName}"
+            alt="${item.alt}"
+            style="left: ${item.xIndex}px; top: ${item.yIndex}px; rotate: ${item.rotation}deg;">
+    `;
+}
+
+function renderEvidence() {
+    evidenceContainer.innerHTML = evidence.map((item) => createEvidenceTemplate(item)).join("");
+}
+
+renderEvidence();
+
+
+
+
+const dialog = document.querySelector("dialog");
+const dialogImage = dialog.querySelector("img");
+const closeButton = dialog.querySelector("#close-viewer");
+
+evidenceContainer.addEventListener("click", (event) => {
+    if (event.target.src != undefined) {
+        dialogImage.src = event.target.src.replace("board-images/", "full-images/");
+        dialogImage.alt = event.target.alt;
+        dialog.showModal();
+    }
+});
+
+closeButton.addEventListener("click", () => {
+    dialogImage.src = "",
+    dialogImage.alt = "";
+    dialog.close();
+});
+
+dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+});
+
+
+function toggleYarnMode() {
+    const isActive = yarnButton.getAttribute("aria-pressed") === "true";
+    yarnButton.setAttribute("aria-pressed", String(!isActive));
+}
+
+yarnButton.addEventListener("click", toggleYarnMode);
+
+
+
+
+
+
+
+
+
+
+
+
+// AI GENERATED MOVEMENTS BELLOW THIS POINT
+
 const viewport = document.querySelector(".game-viewport");
-const board = document.querySelector("#canvas");
 const movementControls = document.querySelector(".movement-controls");
-const directionButtons = document.querySelectorAll(".direction-button");
-const yarnButton = document.querySelector(".yarn-button");
+const directionButtons = movementControls.querySelectorAll(".direction-button");
 
 const activeDirections = new Set();
 const movementSpeed = 420;
@@ -23,13 +120,13 @@ let previousFrameTime = 0;
 movementControls.addEventListener("contextmenu", (event) => event.preventDefault());
 
 function clampCamera() {
-    cameraX = Math.max(0, Math.min(cameraX, board.width - viewport.clientWidth));
-    cameraY = Math.max(0, Math.min(cameraY, board.height - viewport.clientHeight));
+    cameraX = Math.max(0, Math.min(cameraX, boardCanvas.width - viewport.clientWidth));
+    cameraY = Math.max(0, Math.min(cameraY, boardCanvas.height - viewport.clientHeight));
 }
 
 function updateDirectionButtons() {
-    const maxX = Math.max(0, board.width - viewport.clientWidth);
-    const maxY = Math.max(0, board.height - viewport.clientHeight);
+    const maxX = Math.max(0, boardCanvas.width - viewport.clientWidth);
+    const maxY = Math.max(0, boardCanvas.height - viewport.clientHeight);
 
     for (const button of directionButtons) {
         const direction = button.dataset.direction;
@@ -48,7 +145,7 @@ function updateDirectionButtons() {
 }
 
 function renderCamera() {
-    board.style.transform = `translate3d(${-cameraX}px, ${-cameraY}px, 0)`;
+    boardLayer.style.transform = `translate3d(${-cameraX}px, ${-cameraY}px, 0)`;
     updateDirectionButtons();
 }
 
@@ -159,13 +256,6 @@ window.addEventListener("resize", () => {
     clampCamera();
     renderCamera();
 });
-
-function toggleYarnMode() {
-    const isActive = yarnButton.getAttribute("aria-pressed") === "true";
-    yarnButton.setAttribute("aria-pressed", String(!isActive));
-}
-
-yarnButton.addEventListener("click", toggleYarnMode);
 
 renderCamera();
 window.requestAnimationFrame(animateMovement);

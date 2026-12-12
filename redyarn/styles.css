@@ -10,6 +10,76 @@ body {
     overflow: hidden;
 }
 
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 3840px;
+    height: 2160px;
+    background: url("background.png");
+    background-size: 100% 100%;
+}
+
+#board-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3840px;
+    height: 2160px;
+}
+
+#evidence {
+    position: absolute;
+    inset: 0;
+}
+
+.evidence-image {
+    position: absolute;
+    display: block;
+    filter: drop-shadow(0px 3px 5px black);
+}
+
+dialog {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: #190A0ACC;
+}
+
+.dialog-image-container {
+    position: relative;
+    width: fit-content;
+    max-width: 90vw;
+    max-height: 90vh;
+    margin: 5vh auto;
+}
+
+.dialog-image-container img {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    margin: 0;
+    filter: drop-shadow(0px 0px 50px black);
+}
+
+#close-viewer {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    padding: 0;
+}
+
+
+/* AI MOVEMENT CONTROLS BELLOW THIS POINT */
+
 .game-viewport {
     position: relative;
     width: 100vw;
@@ -19,17 +89,6 @@ body {
     background: #322c29;
 }
 
-#canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 3840px;
-    height: 2160px;
-    background: url("background.png") no-repeat;
-    background-size: 100% 100%;
-    will-change: transform;
-}
 
 .movement-controls {
     position: absolute;
