@@ -38,11 +38,16 @@ body {
     position: absolute;
     display: block;
     filter: drop-shadow(0px 3px 5px black);
+    transform-origin: 50% 25px;
+    rotate: var(--base-rotation, 0deg);
+}
+
+.evidence-image:hover {
+    animation: evidence-jiggle 240ms ease-in-out 2;
 }
 
 dialog {
     position: fixed;
-    inset: 0;
     width: auto;
     height: auto;
     max-width: none;
@@ -231,4 +236,59 @@ dialog {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* hover tilts */
+.tilt-4 {
+    --base-rotation: -4deg;
+}
+
+.tilt-3 {
+    --base-rotation: -3deg;
+}
+
+.tilt-2 {
+    --base-rotation: -2deg;
+}
+
+.tilt-1 {
+    --base-rotation: -1deg;
+}
+
+.tilt0 {
+    --base-rotation: 0deg;
+}
+
+.tilt1 {
+    --base-rotation: 1deg;
+}
+
+.tilt2 {
+    --base-rotation: 2deg;
+}
+
+.tilt3 {
+    --base-rotation: 3deg;
+}
+
+.tilt4 {
+    --base-rotation: 4deg;
+}
+
+@keyframes evidence-jiggle {
+    0%, 100% {
+        rotate: var(--base-rotation);
+    }
+
+    25% {
+        rotate: calc(var(--base-rotation) + 0.5deg);
+    }
+
+    50% {
+        rotate: var(--base-rotation);
+    }
+
+    75% {
+        rotate: calc(var(--base-rotation) - 0.5deg);
+    }
 }

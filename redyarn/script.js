@@ -38,10 +38,10 @@ const evidenceContainer = document.querySelector("#evidence");
 function createEvidenceTemplate(item) {
     return `
         <img
-            class="evidence-image"
+            class="evidence-image tilt${item.rotation}"
             src="board-images/${item.fileName}"
             alt="${item.alt}"
-            style="left: ${item.xIndex}px; top: ${item.yIndex}px; rotate: ${item.rotation}deg;">
+            style="left: ${item.xIndex}px; top: ${item.yIndex}px;">
     `;
 }
 
