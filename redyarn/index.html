@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,11 @@
     <meta name="description" content="Solve a case with a police board. Can you connect all the dots?">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>    
+    <script src="script.js" defer></script>
     <title>Red Yarn</title>
 
 </head>
+
 <body>
     <main class="game-viewport" aria-label="Red Yarn game board">
         <div id="board-layer">
@@ -22,38 +24,54 @@
         <div class="movement-controls" role="group" aria-label="Board movement controls">
             <button type="button" class="direction-button direction-up-left" data-direction="up-left"
                 aria-label="Move board up and left">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
-            <button type="button" class="direction-button direction-up" data-direction="up"
-                aria-label="Move board up">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+            <button type="button" class="direction-button direction-up" data-direction="up" aria-label="Move board up">
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
             <button type="button" class="direction-button direction-up-right" data-direction="up-right"
                 aria-label="Move board up and right">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
             <button type="button" class="direction-button direction-left" data-direction="left"
                 aria-label="Move board left">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
-            <button type="button" id="yarn-button" class="yarn-button" aria-label="Red Yarn drawing mode" aria-pressed="false">
+            <button type="button" id="yarn-button" class="yarn-button" aria-label="Red Yarn drawing mode"
+                aria-pressed="false">
                 <img src="logo.svg" alt="">
             </button>
             <button type="button" class="direction-button direction-right" data-direction="right"
                 aria-label="Move board right">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
             <button type="button" class="direction-button direction-down-left" data-direction="down-left"
                 aria-label="Move board down and left">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
             <button type="button" class="direction-button direction-down" data-direction="down"
                 aria-label="Move board down">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
             <button type="button" class="direction-button direction-down-right" data-direction="down-right"
                 aria-label="Move board down and right">
-                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+                <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 20V4m-7 7 7-7 7 7" />
+                </svg>
             </button>
         </div>
         <p id="movement-help" class="screen-reader-only">
@@ -65,11 +83,12 @@
                 <img src="" alt="">
                 <button type="button" id="close-viewer" class="direction-button" aria-label="Close image preview">
                     <svg class="direction-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 6 18 18M18 6 6 18"/>
+                        <path d="M6 6 18 18M18 6 6 18" />
                     </svg>
                 </button>
             </div>
         </dialog>
     </main>
 </body>
+
 </html>

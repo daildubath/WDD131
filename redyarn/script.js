@@ -1,5 +1,6 @@
 const yarnButton = document.querySelector("#yarn-button");
 const clickSound = new Audio("sounds/click.wav");
+const paperGrab = new Audio("sounds/paper-grab.wav");
 // const evidenceSwish = new Audio("sounds/paper-cloth-swish.wav");
 const boardCanvas = document.querySelector("#canvas");
 const boardLayer = document.querySelector("#board-layer");
@@ -124,7 +125,7 @@ document.querySelectorAll(".pin").forEach((pin) => {
         }
         else {
             pin.src = "pins/greypin.png";
-        }        
+        }
         clickSound.currentTime = 0;
         clickSound.play().catch();
     });
@@ -140,6 +141,8 @@ evidenceContainer.addEventListener("click", (event) => {
         dialogImage.src = event.target.src.replace("board-images/", "full-images/");
         dialogImage.alt = event.target.alt;
         dialog.showModal();
+        paperGrab.currentTime = 0;
+        paperGrab.play().catch();
     }
 });
 
