@@ -1,4 +1,6 @@
 const yarnButton = document.querySelector("#yarn-button");
+const clickSound = new Audio("sounds/click.wav");
+// const evidenceSwish = new Audio("sounds/paper-cloth-swish.wav");
 const boardCanvas = document.querySelector("#canvas");
 const boardLayer = document.querySelector("#board-layer");
 
@@ -30,6 +32,60 @@ const evidence = [
         yIndex: 425,
         rotation: 1,
         ariaContent: ""
+    },
+    {
+        name: "Arthur Vance Person of Interest File",
+        fileName: "Person-of-Interest-File-Arthur.png",
+        alt: "Person of interest file for Arthur Vance",
+        xIndex: 1550,
+        yIndex: 25,
+        rotation: 3,
+        ariaContent: ""
+    },
+    {
+        name: "Evelyn Vance Person of Interest File",
+        fileName: "Person-of-Interest-File-Evelyn.png",
+        alt: "Person of interest file for Evelyn Vance",
+        xIndex: 2000,
+        yIndex: 25,
+        rotation: -1,
+        ariaContent: ""
+    },
+    {
+        name: "Gavin Holt Person of Interest File",
+        fileName: "Person-of-Interest-File-Gavin.png",
+        alt: "Person of interest file for Gavin Holt",
+        xIndex: 2450,
+        yIndex: 25,
+        rotation: 2,
+        ariaContent: ""
+    },
+    {
+        name: "Gavin Holt Polaroid",
+        fileName: "GavinHoltPolaroid.png",
+        alt: "Gavin Holt police photograph",
+        xIndex: 2700,
+        yIndex: 125,
+        rotation: -2,
+        ariaContent: ""
+    },
+    {
+        name: "Julian Mercer Person of Interest File",
+        fileName: "Person-of-Interest-File-Julian.png",
+        alt: "Person of interest file for Julian Mercer",
+        xIndex: 2900,
+        yIndex: 25,
+        rotation: -3,
+        ariaContent: ""
+    },
+    {
+        name: "Marcus Thorne Person of Interest File",
+        fileName: "Person-of-Interest-File-Marcus.png",
+        alt: "Person of interest file for Marcus Thorne",
+        xIndex: 3350,
+        yIndex: 25,
+        rotation: 1,
+        ariaContent: ""
     }
 ];
 
@@ -37,12 +93,12 @@ const evidenceContainer = document.querySelector("#evidence");
 
 function createEvidenceTemplate(item) {
     return `
-        <img
+        <div
             class="evidence-image tilt${item.rotation}"
-            src="board-images/${item.fileName}"
-            alt="${item.alt}"
             style="left: ${item.xIndex}px; top: ${item.yIndex}px;">
-    `;
+            <img class="pinned" src="board-images/${item.fileName}" alt="${item.alt}">
+            <img class="pin" src="pins/greypin.png" alt="">
+        </div>`;
 }
 
 function renderEvidence() {
@@ -51,7 +107,28 @@ function renderEvidence() {
 
 renderEvidence();
 
-
+document.querySelectorAll(".pin").forEach((pin) => {
+    pin.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (pin.src.includes("grey")) {
+            pin.src = "pins/bluepin.png";
+        }
+        else if (pin.src.includes("blue")) {
+            pin.src = "pins/yellowpin.png";
+        }
+        else if (pin.src.includes("yellow")) {
+            pin.src = "pins/redpin.png";
+        }
+        else if (pin.src.includes("red")) {
+            pin.src = "pins/greypin.png";
+        }
+        else {
+            pin.src = "pins/greypin.png";
+        }        
+        clickSound.currentTime = 0;
+        clickSound.play().catch();
+    });
+});
 
 
 const dialog = document.querySelector("dialog");
@@ -68,7 +145,7 @@ evidenceContainer.addEventListener("click", (event) => {
 
 closeButton.addEventListener("click", () => {
     dialogImage.src = "",
-    dialogImage.alt = "";
+        dialogImage.alt = "";
     dialog.close();
 });
 
@@ -80,6 +157,8 @@ dialog.addEventListener("click", (event) => {
 function toggleYarnMode() {
     const isActive = yarnButton.getAttribute("aria-pressed") === "true";
     yarnButton.setAttribute("aria-pressed", String(!isActive));
+    clickSound.currentTime = 0;
+    clickSound.play().catch();
 }
 
 yarnButton.addEventListener("click", toggleYarnMode);
