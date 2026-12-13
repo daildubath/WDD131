@@ -136,13 +136,14 @@ const dialog = document.querySelector("dialog");
 const dialogImage = dialog.querySelector("img");
 const closeButton = dialog.querySelector("#close-viewer");
 
-evidenceContainer.addEventListener("click", (event) => {
+evidenceContainer.addEventListener("click", async (event) => {
     if (event.target.src != undefined) {
         dialogImage.src = event.target.src.replace("board-images/", "full-images/");
         dialogImage.alt = event.target.alt;
+        await dialogImage.decode().catch(() => {});
         dialog.showModal();
         paperGrab.currentTime = 0;
-        paperGrab.play().catch();
+        paperGrab.play().catch(() => {});
     }
 });
 
