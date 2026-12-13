@@ -9,7 +9,7 @@ const boardLayer = document.querySelector("#board-layer");
 const evidence = [
     {
         name: "Store Floorplan",
-        fileName: "paperfloorplan.png",
+        fileName: "paperfloorplan.webp",
         alt: "Store floorplan",
         xIndex: 215,
         yIndex: 100,
@@ -18,7 +18,7 @@ const evidence = [
     },
     {
         name: "Thorne Complaint",
-        fileName: "ThorneComplaint.png",
+        fileName: "ThorneComplaint.webp",
         alt: "Thorne complaint letter",
         xIndex: 765,
         yIndex: 25,
@@ -27,7 +27,7 @@ const evidence = [
     },
     {
         name: "Arthur Vance Polaroid",
-        fileName: "ArthurVancePolaroid.png",
+        fileName: "ArthurVancePolaroid.webp",
         alt: "Arthur Vance police photograph",
         xIndex: 50,
         yIndex: 425,
@@ -36,7 +36,7 @@ const evidence = [
     },
     {
         name: "Arthur Vance Person of Interest File",
-        fileName: "Person-of-Interest-File-Arthur.png",
+        fileName: "Person-of-Interest-File-Arthur.webp",
         alt: "Person of interest file for Arthur Vance",
         xIndex: 1550,
         yIndex: 25,
@@ -45,7 +45,7 @@ const evidence = [
     },
     {
         name: "Evelyn Vance Person of Interest File",
-        fileName: "Person-of-Interest-File-Evelyn.png",
+        fileName: "Person-of-Interest-File-Evelyn.webp",
         alt: "Person of interest file for Evelyn Vance",
         xIndex: 2000,
         yIndex: 25,
@@ -54,7 +54,7 @@ const evidence = [
     },
     {
         name: "Gavin Holt Person of Interest File",
-        fileName: "Person-of-Interest-File-Gavin.png",
+        fileName: "Person-of-Interest-File-Gavin.webp",
         alt: "Person of interest file for Gavin Holt",
         xIndex: 2450,
         yIndex: 25,
@@ -63,7 +63,7 @@ const evidence = [
     },
     {
         name: "Gavin Holt Polaroid",
-        fileName: "GavinHoltPolaroid.png",
+        fileName: "GavinHoltPolaroid.webp",
         alt: "Gavin Holt police photograph",
         xIndex: 2700,
         yIndex: 125,
@@ -72,7 +72,7 @@ const evidence = [
     },
     {
         name: "Julian Mercer Person of Interest File",
-        fileName: "Person-of-Interest-File-Julian.png",
+        fileName: "Person-of-Interest-File-Julian.webp",
         alt: "Person of interest file for Julian Mercer",
         xIndex: 2900,
         yIndex: 25,
@@ -81,7 +81,7 @@ const evidence = [
     },
     {
         name: "Marcus Thorne Person of Interest File",
-        fileName: "Person-of-Interest-File-Marcus.png",
+        fileName: "Person-of-Interest-File-Marcus.webp",
         alt: "Person of interest file for Marcus Thorne",
         xIndex: 3350,
         yIndex: 25,
@@ -98,7 +98,7 @@ function createEvidenceTemplate(item) {
             class="evidence-image tilt${item.rotation}"
             style="left: ${item.xIndex}px; top: ${item.yIndex}px;">
             <img class="pinned" src="board-images/${item.fileName}" alt="${item.alt}">
-            <img class="pin" src="pins/greypin.png" alt="">
+            <img class="pin" src="pins/greypin.webp" alt="">
         </div>`;
 }
 
@@ -112,19 +112,19 @@ document.querySelectorAll(".pin").forEach((pin) => {
     pin.addEventListener("click", (event) => {
         event.stopPropagation();
         if (pin.src.includes("grey")) {
-            pin.src = "pins/bluepin.png";
+            pin.src = "pins/bluepin.webp";
         }
         else if (pin.src.includes("blue")) {
-            pin.src = "pins/yellowpin.png";
+            pin.src = "pins/yellowpin.webp";
         }
         else if (pin.src.includes("yellow")) {
-            pin.src = "pins/redpin.png";
+            pin.src = "pins/redpin.webp";
         }
         else if (pin.src.includes("red")) {
-            pin.src = "pins/greypin.png";
+            pin.src = "pins/greypin.webp";
         }
         else {
-            pin.src = "pins/greypin.png";
+            pin.src = "pins/greypin.webp";
         }
         clickSound.currentTime = 0;
         clickSound.play().catch();
