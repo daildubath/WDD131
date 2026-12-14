@@ -138,7 +138,7 @@ const closeButton = dialog.querySelector("#close-viewer");
 
 evidenceContainer.addEventListener("click", async (event) => {
     if (event.target.src != undefined) {
-        dialogImage.src = event.target.src.replace("board-images/", "full-images/");
+        dialogImage.src = event.target.src.replace("optimized/board-images/", "optimized/full-images/");
         dialogImage.alt = event.target.alt;
         await dialogImage.decode().catch(() => {});
         dialog.showModal();
